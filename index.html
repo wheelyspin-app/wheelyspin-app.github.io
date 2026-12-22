@@ -3,21 +3,177 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WheelySpin – Free Spin the Wheel & Random Picker</title>
+<title>WheelySpin – Free Spin the Wheel &amp; Random Picker</title>
 <meta name="description" content="WheelySpin is a free online spin the wheel and random picker with 170+ wheels and 59 templates. No sign-up needed.">
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}a{color:#6b3fd4}.btn{display:inline-block;background:#6b3fd4;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-weight:600}</style>
+<meta property="og:title" content="WheelySpin – Free Spin the Wheel">
+<meta property="og:description" content="Add your own names or options, spin, and get an instant fair result. 170+ wheels, 59 templates, no sign-up.">
+<meta property="og:url" content="https://wheelyspin-app.github.io/">
+<meta property="og:image" content="https://wheelyspin.com/wp-content/uploads/2026/10/cropped-Vibrant-3D-Prize-Wheel-Spinner-Wheely-Spin-Favicon-1-192x192.png">
+<link rel="icon" href="https://wheelyspin.com/wp-content/uploads/2026/10/cropped-Vibrant-3D-Prize-Wheel-Spinner-Wheely-Spin-Favicon-1-192x192.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"WheelySpin","url":"https://wheelyspin.com/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Abdullah Akram"},"description":"Free online spin the wheel and random picker with 170+ wheels and 59 editable templates."}
+</script>
+<style>
+:root{--bg:#121027;--card:#1a1835;--line:#2d2a55;--text:#e9e8f5;--muted:#a5a2c8;--accent:#fbbf24;--accent2:#f59e0b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:800;font-size:20px}
+.logo img{width:34px;height:34px}
+.btn{display:inline-block;background:var(--accent);color:#1a1300;padding:11px 22px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-size:16px}
+.btn:hover{text-decoration:none;background:var(--accent2)}
+.hero{padding:54px 0 30px;text-align:center}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.15;margin:0 0 14px}
+.hero p{color:var(--muted);max-width:680px;margin:0 auto 26px;font-size:18px}
+.play{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;text-align:left}
+.stage{position:relative;max-width:420px;margin:0 auto;width:100%}
+.stage canvas{width:100%;height:auto;display:block}
+.pointer{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:16px solid transparent;border-bottom:16px solid transparent;border-right:28px solid var(--accent)}
+.side label{font-size:14px;color:var(--muted)}
+.side textarea{width:100%;height:170px;background:#121027;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px;font:15px/1.5 inherit;resize:vertical;margin:6px 0 12px}
+#result{min-height:30px;font-weight:700;font-size:20px;margin-top:12px;color:var(--accent)}
+.side .full{display:block;margin-top:10px;font-size:14px}
+section{padding:46px 0}
+h2{font-size:28px;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0 0 10px;color:var(--muted);font-size:14px}
+.card ul{margin:0;padding-left:18px;font-size:14px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.why div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.why strong{display:block;margin-bottom:4px}
+.why p{margin:0;color:var(--muted);font-size:14px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:600}
+.faq p{color:var(--muted);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px;text-align:center}
+@media(max-width:760px){.play{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
+<header><div class="wrap">
+<a class="logo" href="https://wheelyspin.com/"><img src="https://wheelyspin.com/wp-content/uploads/2026/10/cropped-Vibrant-3D-Prize-Wheel-Spinner-Wheely-Spin-Favicon-1-192x192.png" alt="WheelySpin spin the wheel logo">WheelySpin</a>
+<a class="btn" href="https://wheelyspin.com/">Open WheelySpin</a>
+</div></header>
+
+<main>
+<div class="hero wrap">
 <h1>WheelySpin – Free Spin the Wheel</h1>
-<p><a href="https://wheelyspin.com/"><strong>WheelySpin</strong></a> is a free online spinning wheel for fair, fun random decisions. Add your own names or options, spin, and get an instant result. No sign-up, works on phone, tablet and desktop.</p>
+<p>WheelySpin is a free online spinning wheel for fair, fun random decisions. Add your own names or options, spin, and get an instant result. No sign-up, works on phone, tablet and desktop.</p>
+<div class="play">
+<div class="stage"><canvas id="wheel" width="840" height="840" aria-label="Spinning wheel"></canvas><div class="pointer"></div></div>
+<div class="side">
+<label for="entries">Entries, one per line</label>
+<textarea id="entries">Ava
+Ben
+Chloe
+Daniel
+Emma
+Farah
+Gabriel
+Hana</textarea>
+<button class="btn" id="spin">Spin the wheel</button>
+<div id="result" aria-live="polite"></div>
+<a class="full" href="https://wheelyspin.com/">Want colours, weights, sounds and sharing? Use the full wheel on wheelyspin.com →</a>
+</div>
+</div>
+</div>
+
+<section class="wrap">
 <h2>Popular wheels</h2>
-<ul>
-<li>Name picker wheel for classrooms, giveaways and raffles</li>
-<li>Yes or No wheel for quick decisions</li>
-<li>Prize wheel for events, shops and live streams</li>
-<li>Food, number, letter and team picker wheels</li>
-<li>170+ ready-made wheels and 59 editable templates</li>
-</ul>
-<p><a class="btn" href="https://wheelyspin.com/">Spin the wheel on WheelySpin</a></p>
+<p class="lead">170+ ready-made wheels and 59 editable templates, grouped by what you need them for.</p>
+<div class="grid">
+<div class="card"><h3><a href="https://wheelyspin.com/decision-tools/">Decision wheels</a></h3><p>Settle a choice in one spin.</p><ul>
+<li><a href="https://wheelyspin.com/yes-or-no-wheel/">Yes or No wheel</a></li>
+<li><a href="https://wheelyspin.com/decision-maker-wheel/">Decision maker wheel</a></li>
+<li><a href="https://wheelyspin.com/coin-flip/">Coin flip</a></li>
+<li><a href="https://wheelyspin.com/magic-8-ball/">Magic 8 ball</a></li></ul></div>
+<div class="card"><h3><a href="https://wheelyspin.com/classroom-tools/">Classroom wheels</a></h3><p>Fair picks for teachers and students.</p><ul>
+<li><a href="https://wheelyspin.com/random-name-picker/">Random name picker</a></li>
+<li><a href="https://wheelyspin.com/random-team-generator/">Random team generator</a></li>
+<li><a href="https://wheelyspin.com/brain-break-wheel/">Brain break wheel</a></li>
+<li><a href="https://wheelyspin.com/times-tables-wheel/">Times tables wheel</a></li></ul></div>
+<div class="card"><h3><a href="https://wheelyspin.com/giveaway-tools/">Giveaway wheels</a></h3><p>Pick winners for events and streams.</p><ul>
+<li><a href="https://wheelyspin.com/prize-wheel-spinner/">Prize wheel spinner</a></li>
+<li><a href="https://wheelyspin.com/giveaway-wheel/">Giveaway wheel</a></li>
+<li><a href="https://wheelyspin.com/raffle-generator/">Raffle generator</a></li>
+<li><a href="https://wheelyspin.com/instagram-comment-picker/">Instagram comment picker</a></li></ul></div>
+<div class="card"><h3><a href="https://wheelyspin.com/party-games/">Party game wheels</a></h3><p>Spins that start the fun.</p><ul>
+<li><a href="https://wheelyspin.com/truth-or-dare/">Truth or dare</a></li>
+<li><a href="https://wheelyspin.com/spin-the-bottle/">Spin the bottle</a></li>
+<li><a href="https://wheelyspin.com/punishment-wheel/">Punishment wheel</a></li>
+<li><a href="https://wheelyspin.com/would-you-rather-generator/">Would you rather</a></li></ul></div>
+<div class="card"><h3><a href="https://wheelyspin.com/game-wheels/">Game wheels</a></h3><p>Random picks for your favourite games.</p><ul>
+<li><a href="https://wheelyspin.com/fortnite-wheel/">Fortnite wheel</a></li>
+<li><a href="https://wheelyspin.com/roblox-wheel/">Roblox wheel</a></li>
+<li><a href="https://wheelyspin.com/minecraft-challenge-wheel/">Minecraft challenge wheel</a></li>
+<li><a href="https://wheelyspin.com/random-pokemon-generator/">Random Pokémon</a></li></ul></div>
+<div class="card"><h3><a href="https://wheelyspin.com/sports-wheels/">Sports wheels</a></h3><p>Teams and players at random.</p><ul>
+<li><a href="https://wheelyspin.com/random-nfl-team-generator/">Random NFL team</a></li>
+<li><a href="https://wheelyspin.com/random-nba-team-generator/">Random NBA team</a></li>
+<li><a href="https://wheelyspin.com/premier-league-team-wheel/">Premier League wheel</a></li>
+<li><a href="https://wheelyspin.com/random-f1-driver-generator/">Random F1 driver</a></li></ul></div>
+<div class="card"><h3><a href="https://wheelyspin.com/food-wheels/">Food wheels</a></h3><p>End the “what should we eat” debate.</p><ul>
+<li><a href="https://wheelyspin.com/what-to-eat-wheel/">What to eat wheel</a></li>
+<li><a href="https://wheelyspin.com/random-restaurant-picker/">Restaurant picker</a></li>
+<li><a href="https://wheelyspin.com/random-recipe-generator/">Random recipe</a></li></ul></div>
+<div class="card"><h3><a href="https://wheelyspin.com/dice-and-number-tools/">Numbers and dice</a></h3><p>Quick random numbers and rolls.</p><ul>
+<li><a href="https://wheelyspin.com/random-number-generator/">Random number generator</a></li>
+<li><a href="https://wheelyspin.com/dice-roller/">Dice roller</a></li>
+<li><a href="https://wheelyspin.com/random-letter-generator/">Random letter</a></li>
+<li><a href="https://wheelyspin.com/bingo-number-generator/">Bingo numbers</a></li></ul></div>
+</div>
+<p style="margin-top:18px">See <a href="https://wheelyspin.com/tools/">all tools</a> or start from one of the <a href="https://wheelyspin.com/templates/">59 wheel templates</a>.</p>
+</section>
+
+<section class="wrap">
+<h2>Why spin on WheelySpin</h2>
+<div class="why">
+<div><strong>100% free</strong><p>No account, no download and no limits on spins.</p></div>
+<div><strong>Your wheel, your way</strong><p>Custom colours, weights and sounds on the <a href="https://wheelyspin.com/">full spin the wheel tool</a>.</p></div>
+<div><strong>Share with a link</strong><p>Send a wheel to friends or a class, or <a href="https://wheelyspin.com/embed-wheel/">embed it</a> on your site.</p></div>
+<div><strong>Fair by design</strong><p>Every slice has the chance you set. See the <a href="https://wheelyspin.com/randomness-audit/">randomness audit</a>.</p></div>
+</div>
+</section>
+
+<section class="wrap faq">
+<h2>Questions</h2>
+<details><summary>Is the wheel really random?</summary><p>Yes. Each spin uses your browser's secure random number generator, so every entry with equal weight has the same chance of winning.</p></details>
+<details><summary>Can I remove a winner after a spin?</summary><p>On <a href="https://wheelyspin.com/">WheelySpin</a> you can hide or remove each winner, which is handy for raffles and picking students in turn.</p></details>
+<details><summary>Does it work on phones?</summary><p>Yes. The wheel works on phone, tablet and desktop in any modern browser.</p></details>
+<details><summary>Who makes WheelySpin?</summary><p>WheelySpin is built and run by Abdullah Akram. Read more on the <a href="https://wheelyspin.com/about/">about page</a>.</p></details>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p><a href="https://wheelyspin.com/">wheelyspin.com</a> · <a href="https://github.com/wheelyspin-app">GitHub</a> · <a href="https://wheelyspin.com/about/">About</a></p>
+<p>© 2026 WheelySpin. Free spin the wheel and random picker tools.</p>
+</div></footer>
+
+<script>
+(function(){
+var cv=document.getElementById('wheel'),ctx=cv.getContext('2d'),ta=document.getElementById('entries'),btn=document.getElementById('spin'),res=document.getElementById('result');
+var colors=['#ef4444','#f59e0b','#fbbf24','#22c55e','#14b8a6','#3b82f6','#8b5cf6','#ec4899'];
+var angle=0,spinning=false;
+function items(){var a=ta.value.split('\n').map(function(s){return s.trim()}).filter(Boolean);return a.length?a.slice(0,60):['Add entries'];}
+function draw(){var it=items(),n=it.length,c=cv.width/2,r=c-20,step=2*Math.PI/n;ctx.clearRect(0,0,cv.width,cv.height);
+ctx.beginPath();ctx.arc(c,c,r+14,0,2*Math.PI);ctx.fillStyle='#2d2a55';ctx.fill();
+for(var i=0;i<n;i++){var a0=angle+i*step;ctx.beginPath();ctx.moveTo(c,c);ctx.arc(c,c,r,a0,a0+step);ctx.closePath();ctx.fillStyle=colors[i%colors.length];if(n%colors.length===1&&i===n-1)ctx.fillStyle=colors[3];ctx.fill();ctx.strokeStyle='#121027';ctx.lineWidth=3;ctx.stroke();
+ctx.save();ctx.translate(c,c);ctx.rotate(a0+step/2);ctx.textAlign='right';ctx.fillStyle='#1a1300';ctx.font='bold '+Math.max(18,Math.min(40,300/n))+'px system-ui,sans-serif';var t=it[i].length>16?it[i].slice(0,15)+'…':it[i];ctx.fillText(t,r-24,12);ctx.restore();}
+ctx.beginPath();ctx.arc(c,c,70,0,2*Math.PI);ctx.fillStyle='#fbbf24';ctx.fill();ctx.lineWidth=8;ctx.strokeStyle='#121027';ctx.stroke();
+ctx.fillStyle='#1a1300';ctx.font='bold 34px system-ui,sans-serif';ctx.textAlign='center';ctx.fillText('Spin',c,c+12);}
+function rand(){var u=new Uint32Array(1);crypto.getRandomValues(u);return u[0]/4294967296;}
+function spin(){if(spinning)return;var it=items();spinning=true;res.textContent='';var start=angle,total=(6+rand()*4)*2*Math.PI,dur=4200,t0=performance.now();
+function frame(now){var p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,4);angle=start+total*e;draw();if(p<1){requestAnimationFrame(frame);return;}
+spinning=false;var n=it.length,step=2*Math.PI/n,a=((-angle)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);res.textContent='🎉 '+it[Math.floor(a/step)%n];}
+requestAnimationFrame(frame);}
+btn.addEventListener('click',spin);cv.addEventListener('click',spin);ta.addEventListener('input',draw);draw();
+})();
+</script>
 </body>
 </html>
